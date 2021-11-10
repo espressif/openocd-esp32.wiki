@@ -12,7 +12,6 @@ Error: unable to open ftdi device with vid 0403, pid 6014, description '*', seri
 No debug adapter is connected.
 #### Solution
 Check that debug adapter USB device is present in the system.
-Linux:
 | OS          | Actions |
 | ----------- | ----------- |
 | Windows   | Go to Device Dispatcher and check that device is detected by the system. |
