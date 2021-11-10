@@ -150,7 +150,7 @@ Error: Failed to read debug stubs address location (-104)!
 ### Reason
 This is known issue.
 #### Solution
-Not fixed yet
+Workaround is to use external JTAG adapter or run OpenOCD with disabled flash support with option `-c 'set ESP_FLASH_SIZE 0'`.
 
 ## ESP32-C3 'JTAG_SEL_ENABLE' efuse does not work in silicon rev3
 This is kbown issue of rev3 silicon.
