@@ -133,9 +133,10 @@ Error: Failed to exec JTAG queue!
 Error: Failed to read debug stubs address location (-104)!
 ```
 ### Reason
-[This is known issue.](https://github.com/espressif/openocd-esp32/issues/176#issuecomment-937877130)
+[Known issue 1](https://github.com/espressif/openocd-esp32/issues/176#issuecomment-937877130)
+[Known issue 2](https://github.com/espressif/openocd-esp32/issues/178)
 #### Solution
-Is by 9e06f3e commit.
+Solved by 9e06f3e commit.
 
 ## ESP32-S3 flash access problem using builtin USB_JTAG
 OpenOCD log looks like below when flash is accessed (e.g. upon GDB connect).
