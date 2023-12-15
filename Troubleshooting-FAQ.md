@@ -79,36 +79,58 @@ Possible solutions:
 - [Increase GDB remote timeout](https://github.com/espressif/openocd-esp32/issues/182#issuecomment-938503442).
 - Increase debug adapter speed by adding `-c adapter_khz XXX` at the end of OpenOCD command line or change it in the config file
 
+
+## libusb_get_string_descriptor_ascii() failed with -9
+```
+Error: 113 485 libusb_helper.c:373 jtag_libusb_get_serial(): libusb_get_string_descriptor_ascii() failed with -9
+```
+### Reason
+The error code "-9" corresponds to LIBUSB_ERROR_PIPE, which generally indicates that the target can not respond to the OpenOCD command.
+
+Possible reasons for this failure:
+
+- USB Connection Issues: Ensure that the USB cable is properly connected between the host computer and the chip. Check for any physical damage to the USB cable or connectors.
+- Driver Issues: Make sure that the appropriate USB drivers are installed for the chip on the host computer. Verify that the USB drivers are up-to-date.
+- Power Supply: Insufficient power supply to the chip might lead to USB communication problems. Ensure that the chip is adequately powered.
+- Floating bootstrap pins: For some chips (eg. ESP32-C3) floating bootstrap pins can cause USB communication problems. Ensure that the bootstrap pins are not left in the float mode for proper functionality.
+
+#### Solution
+There is no unique solution. Check all possible reasons and take action for all.
+
+
 # Non-Espressif Debug Adapters
 TBD
 
 # Chip-Specific Issues
 
-## OpenOCD reports flasher stub running problem (for chips with memory protection)
-OpenOCD log like below.
+## OpenOCD reports a flasher stub running problem because of the application binary location.
+Mostly, warnings can be seen in 2 different forms.
+
 ```
-Error: Hart is not halted!
-Error: Failed to wait algorithm (-4)!
-Error: Algorithm run failed (-4)!
-Error: Failed to run flasher stub (-4)!
+Warn : Failed to get flash maps (-8)!
+Warn : Invalid magic number in app image!
 Warn : Failed to get flash mappings (-4)!
-Error: Abstract command ended in error 'exception' (abstractcs=0x10001302)
-Error: Timed out after 5s waiting for busy to go low (abstractcs=0x10001302). Increase the timeout with riscv set_command_timeout_sec.
-Error: Failed to write stub section!
-Error: Failed to run flasher stub (-4)!
-Error: Abstract command ended in error 'exception' (abstractcs=0x10001302)
-Error: Timed out after 5s waiting for busy to go low (abstractcs=0x10001302). Increase the timeout with riscv set_command_timeout_sec.
-Error: Failed to write stub section!
-Error: Failed to run flasher stub (-4)!
-Error: Failed to probe flash, size 0 KB
-Error: auto_probe failed
-Error: Connect failed. Consider setting up a gdb-attach event for the target to prepare target for GDB connect, or use 'gdb_memory_map disable'.
-Error: attempted 'gdb' connection rejected
 ```
-### Reason
-[Flasher stub fails when memory protection is enabled.](https://github.com/espressif/openocd-esp32/issues/183)
+or
+```
+Warn : Failed to get flash maps (-6)!
+Warn : Application image is invalid! Check configured binary flash offset 'appimage_offset'.
+Warn : Failed to get flash mappings (-4)!
+```
+### Reason 1
+The partition table offset is not 0x8000, so flash mappings can not be read from the partition table.
 #### Solution
-Need to reset chip after OpenOCD is run and before GDB connects to it or [disable memory protetion in project settings](https://github.com/espressif/openocd-esp32/issues/176#issuecomment-921238658)
+Set application image offset explicitly with the OpenOCD command. 
+```
+openocd -s <tcl_path> -f <board_config> -c "init; halt; esp appimage_offset <new_app_binary_offset>"
+```
+
+### Reason 2
+Application is not loaded to flash or unexpected magic number read from the partition table flash location
+### Solution 1
+Load the application and try again.
+### Solution 2
+Set application image offset explicitly with the OpenOCD command. 
 
 ## Application Level Tracing fails RISCV chips
 OpenOCD log at startup looks like the below.
@@ -156,22 +178,3 @@ The workaround is to use an external JTAG adapter or run OpenOCD with disabled f
 ## ESP32-C3 'JTAG_SEL_ENABLE' efuse does not work in silicon rev3
 This is known issue of rev3 silicon.
 https://github.com/espressif/esp-idf/issues/7836
-
-
-## libusb_get_string_descriptor_ascii() failed with -9
-```
-Error: 113 485 libusb_helper.c:373 jtag_libusb_get_serial(): libusb_get_string_descriptor_ascii() failed with -9
-```
-### Reason
-The error code "-9" corresponds to LIBUSB_ERROR_PIPE, which generally indicates that the target can not respond to the OpenOCD command.
-
-Possible reasons for this failure:
-
-- USB Connection Issues: Ensure that the USB cable is properly connected between the host computer and the chip. Check for any physical damage to the USB cable or connectors.
-- Driver Issues: Make sure that the appropriate USB drivers are installed for the chip on the host computer. Verify that the USB drivers are up-to-date.
-- Power Supply: Insufficient power supply to the chip might lead to USB communication problems. Ensure that the chip is adequately powered.
-- Floating bootstrap pins: For some chips (eg. ESP32-C3) floating bootstrap pins can cause USB communication problems. Ensure that the bootstrap pins are not left in the float mode for proper functionality.
-
-#### Solution
-There is no unique solution. Check all possible reasons and take action for all.
-
