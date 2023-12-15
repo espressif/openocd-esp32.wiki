@@ -1,7 +1,7 @@
 # Generic Issues
 
 ## OpenOCD crashes at startup with message 'jtag_checks: Assertion `jtag_trst == 0' failed.'
-OpenOCD log looks like below.
+OpenOCD log looks like the below.
 ```
 Error: no device found
 Error: unable to open ftdi device with vid 0403, pid 6010, description '*', serial '*' at bus location '*'
@@ -11,14 +11,14 @@ Error: unable to open ftdi device with vid 0403, pid 6014, description '*', seri
 ### Reason 1
 No debug adapter is connected.
 #### Solution
-Check that debug adapter USB device is present in the system.
+Check that the debug adapter USB device is present in the system.
 | OS          | Actions |
 | ----------- | ----------- |
 | Windows   | Go to Device Dispatcher and check that device is detected by the system. |
 | Linux       | Use `lsusb` to list all connected USB devices. Make sure that you configured [udev rules](https://github.com/espressif/openocd-esp32/blob/master/contrib/60-openocd.rules) for the device |
 | MacOS   | TBD |
 ### Reason 2
-Debug adapter's driver was installed incorrecly.
+Debug adapter's driver was installed incorrectly.
 #### Reported issues
 https://github.com/espressif/openocd-esp32/issues/174
 #### Solution
@@ -29,7 +29,7 @@ https://github.com/espressif/openocd-esp32/issues/174
 | MacOS   | n/a |
 
 ## OpenOCD reports 'JTAG scan chain interrogation failed'
-OpenOCD log looks like below.
+OpenOCD log looks like the below.
 ```
 Error: JTAG scan chain interrogation failed: all zeroes
 Error: Check JTAG interface, timings, target power, etc.
@@ -38,9 +38,9 @@ Error: Trying to use configured scan chain anyway...
 ### Reason 1
 JTAG wires are connected improperly.
 #### Solution
-[Check JTAG wires are connection.](https://github.com/espressif/openocd-esp32/issues/179#issuecomment-924297379)
+[Check JTAG wires are connected.](https://github.com/espressif/openocd-esp32/issues/179#issuecomment-924297379)
 ### Reason 2
-Application reconfigured JTAG pins for some other purpose (e.g. SPI or SDMMC).
+Application reconfigured JTAG pins for other purposes (e.g. SPI or SDMMC).
 #### Solution
 [If possible make your application using other pins.](https://github.com/espressif/openocd-esp32/issues/179#issuecomment-924297379)
 ### Reason 3
@@ -49,13 +49,13 @@ JTAG wires are too long.
 Try to use shorter wires for JTAG.
 
 ## Uploading FW via JTAG does not work
-OpenOCD log at startup looks like below.
+OpenOCD log at startup looks like the below.
 ```
 WARNING: ESP flash support is disabled!
 WARNING: ESP flash support is disabled!
 ```
 ### Reason 1
-Flash support is disabled becasue it has not been implemented for that chip yet.
+Flash support is disabled because it has not been implemented for that chip yet.
 #### Solution
 Flash FW over UART.
 ### Reason 2
@@ -71,13 +71,13 @@ warning: unrecognized item "timeout" in "qSupported" response
 Remote replied unexpectedly to 'vMustReplyEmpty': PacketSize=4000;qXfer:memory-map:read+;qXfer:features:read+;qXfer:threads:read+;QStartNoAckMode+;vContSupported+
 ```
 ### Reason
-OpenOCD becomes unrespnosive due to:
+OpenOCD becomes unresponsive due to:
 - [slow communication with target](https://github.com/espressif/openocd-esp32/issues/182#issuecomment-939434518)
 - high verbosity of its debug output (enabled with `-d3`)
 #### Solution
 Possible solutions:
 - [Increase GDB remote timeout](https://github.com/espressif/openocd-esp32/issues/182#issuecomment-938503442).
-- Increase debug adapter speed by adding `-c adapter_khz XXX` at the end of OpenOCD command line or change it in config file
+- Increase debug adapter speed by adding `-c adapter_khz XXX` at the end of OpenOCD command line or change it in the config file
 
 # Non-Espressif Debug Adapters
 TBD
@@ -111,13 +111,13 @@ Error: attempted 'gdb' connection rejected
 Need to reset chip after OpenOCD is run and before GDB connects to it or [disable memory protetion in project settings](https://github.com/espressif/openocd-esp32/issues/176#issuecomment-921238658)
 
 ## Application Level Tracing fails RISCV chips
-OpenOCD log at startup looks like below.
+OpenOCD log at startup looks like the below.
 ```
 Error: Failed to get max trace block size!
 Error: Failed to init cmd ctx (-4)!
 ```
 ### Reason
-For Espressif RISCV chips you need to reset target after OpenOCD is connected in order to trigger apptrace control info transfer from target to OpenOCD. It is done by invoking special syscall when apptrace is initialized on the target during startup.
+For Espressif RISCV chips you need to reset the target after OpenOCD is connected to trigger apptrace control info transfer from the target to OpenOCD. It is done by invoking a special syscall when apptrace is initialized on the target during startup.
 #### Solution
 [Reset chip after OpenOCD is connected.](https://github.com/espressif/openocd-esp32/issues/188#issuecomment-959830607)
 
@@ -149,10 +149,29 @@ Error: Failed to exec JTAG queue!
 Error: Failed to read debug stubs address location (-104)!
 ```
 ### Reason
-This is known issue.
+This is a known issue.
 #### Solution
-Workaround is to use external JTAG adapter or run OpenOCD with disabled flash support with option `-c 'set ESP_FLASH_SIZE 0'`.
+The workaround is to use an external JTAG adapter or run OpenOCD with disabled flash support with option `-c 'set ESP_FLASH_SIZE 0'`.
 
 ## ESP32-C3 'JTAG_SEL_ENABLE' efuse does not work in silicon rev3
-This is kbown issue of rev3 silicon.
+This is known issue of rev3 silicon.
 https://github.com/espressif/esp-idf/issues/7836
+
+
+## libusb_get_string_descriptor_ascii() failed with -9
+```
+Error: 113 485 libusb_helper.c:373 jtag_libusb_get_serial(): libusb_get_string_descriptor_ascii() failed with -9
+```
+### Reason
+The error code "-9" corresponds to LIBUSB_ERROR_PIPE, which generally indicates that the target can not respond to the OpenOCD command.
+
+Possible reasons for this failure:
+
+- USB Connection Issues: Ensure that the USB cable is properly connected between the host computer and the chip. Check for any physical damage to the USB cable or connectors.
+- Driver Issues: Make sure that the appropriate USB drivers are installed for the chip on the host computer. Verify that the USB drivers are up-to-date.
+- Power Supply: Insufficient power supply to the chip might lead to USB communication problems. Ensure that the chip is adequately powered.
+- Floating bootstrap pins: For some chips (eg. ESP32-C3) floating bootstrap pins can cause USB communication problems. Ensure that the bootstrap pins are not left in the float mode for proper functionality.
+
+#### Solution
+There is no unique solution. Check all possible reasons and take action for all.
+
