@@ -45,6 +45,7 @@ JTAG wires are connected improperly.
 | TCK   | GPIO13 | GPIO39 | GPIO6 |
 | TMS   | GPIO14 | GPIO42 | GPIO4 |
 | TDO   | GPIO15 | GPIO40 | GPIO7 |
+| GND   | GND | GND | GND |
 
 ### Reason 2
 Application reconfigured JTAG pins for other purposes (e.g. SPI or SDMMC).
