@@ -15,8 +15,8 @@ Check that the debug adapter USB device is present in the system.
 | OS          | Actions |
 | ----------- | ----------- |
 | Windows   | Go to Device Dispatcher and check that device is detected by the system. |
-| Linux       | Use `lsusb` to list all connected USB devices. Make sure that you configured [udev rules](https://github.com/espressif/openocd-esp32/blob/master/contrib/60-openocd.rules) for the device |
-| MacOS   | TBD |
+| Linux     | Use `lsusb` to list all connected USB devices. |
+| MacOS   | `system_profiler SPUSBDataType` or  `brew install lsusb` and use `lsusb` to list all connected USB devices |
 ### Reason 2
 Debug adapter's driver was installed incorrectly.
 #### Reported issues
@@ -24,9 +24,9 @@ https://github.com/espressif/openocd-esp32/issues/174
 #### Solution
 | OS          | Actions |
 | ----------- | ----------- |
-| Windows   | Install driver using [IDF Tools Installer](https://github.com/espressif/openocd-esp32/issues/174#issuecomment-907375441) |
-| Linux   | n/a |
-| MacOS   | n/a |
+| Windows   | Install driver using [IDF Tools Installer](https://github.com/espressif/idf-installer) |
+| Linux   | https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/configure-ft2232h-jtag.html#linux |
+| MacOS   | https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/configure-ft2232h-jtag.html#macos |
 
 ## OpenOCD reports 'JTAG scan chain interrogation failed'
 OpenOCD log looks like the below.
