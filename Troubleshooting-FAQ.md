@@ -51,9 +51,9 @@ Application reconfigured JTAG pins for other purposes (e.g. SPI or SDMMC).
 #### Solution
 [If possible make your application using other pins.](https://github.com/espressif/openocd-esp32/issues/179#issuecomment-924297379)
 ### Reason 3
-JTAG wires are too long.
+JTAG wires are too long or bad.
 #### Solution
-Try to use shorter wires for JTAG.
+Try to use shorter wires for JTAG or lower the adapter speed with `-c 'adapter speed <speed_in_khz>'` command.
 
 ## Uploading FW via JTAG does not work
 OpenOCD log at startup looks like the below.
