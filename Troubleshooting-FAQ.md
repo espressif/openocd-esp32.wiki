@@ -39,12 +39,12 @@ Error: Trying to use configured scan chain anyway...
 JTAG wires are connected improperly.
 #### Solution
 [Check JTAG wires are connected.](https://github.com/espressif/openocd-esp32/issues/179#issuecomment-924297379)
-|    | ESP32 | ESP32-S2 | ESP32-S3 | ESP32-C2 |
-| ----------- | ----------- | ----------- | ----------- | ----------- |
-| TDI   | GPIO12 | GPIO41 | GPIO41 | GPIO5 |
-| TCK   | GPIO13 | GPIO39 | GPIO39 | GPIO6 |
-| TMS   | GPIO14 | GPIO42 | GPIO42 | GPIO4 |
-| TDO   | GPIO15 | GPIO40 | GPIO40 | GPIO7 |
+|    | ESP32 | ESP32-S2(S3) | ESP32-C2(C3) |
+| ----------- | ----------- | ----------- | ----------- |
+| TDI   | GPIO12 | GPIO41 | GPIO5 |
+| TCK   | GPIO13 | GPIO39 | GPIO6 |
+| TMS   | GPIO14 | GPIO42 | GPIO4 |
+| TDO   | GPIO15 | GPIO40 | GPIO7 |
 
 ### Reason 2
 Application reconfigured JTAG pins for other purposes (e.g. SPI or SDMMC).
