@@ -186,3 +186,15 @@ The workaround is to use an external JTAG adapter or run OpenOCD with disabled f
 ## ESP32-C3 'JTAG_SEL_ENABLE' efuse does not work in silicon rev3
 This is known issue of rev3 silicon.
 https://github.com/espressif/esp-idf/issues/7836
+
+# General OpenOCD Features
+## Profiling: xtensa-esp-elf-gprof: can't find .text section in X.elf
+https://github.com/espressif/openocd-esp32/issues/312
+### Reason
+`gprof` searches for a `.text` section in the compiled binary to generate a report. However, ESP-IDF application ELF files have a `.flash.text` section.
+#### Solution
+To resolve this, replace `.flash.text` with `.text` using the following command:
+```
+xtensa-esp32s3-elf-objcopy -I elf32-xtensa-le --rename-section .flash.text=.text <app.elf>
+```
+
